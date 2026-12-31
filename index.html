@@ -3,274 +3,304 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f6f3ec">
-  <title>Cafe Diary — little moments, well brewed</title>
+  <meta name="theme-color" content="#f8f5ec">
+  <title>Hilary Kuang — a little world of work</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&display=swap" rel="stylesheet">
   <style>
     :root {
       color-scheme: light;
-      --ink: #243b34;
-      --muted: #7e8980;
-      --paper: #f6f3ec;
-      --card: #fffefa;
-      --green: #315d4c;
-      --line: #e8e6dd;
-      --coral: #d78368;
+      --ink: #293b39;
+      --muted: #75837d;
+      --paper: #f8f5ec;
+      --green: #597960;
+      --coral: #e58c72;
+      --yellow: #f5c96e;
       font-family: "DM Sans", sans-serif;
     }
 
     * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body { margin: 0; background: var(--paper); color: var(--ink); }
-    button, input, textarea { font: inherit; }
-    button { cursor: pointer; }
-    .shell { max-width: 1160px; margin: 0 auto; padding: 0 38px; }
-    header { height: 86px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #e9e6dc; }
-    .brand { display: flex; gap: 11px; align-items: center; color: var(--ink); text-decoration: none; }
-    .brand-mark { width: 38px; height: 38px; display: grid; place-items: center; border-radius: 13px; background: var(--green); color: white; font-size: 20px; }
-    .brand-name { font: 600 18px "Playfair Display", serif; letter-spacing: -.2px; }
-    .brand-name span { color: var(--coral); }
-    .nav { display: flex; gap: 32px; align-items: center; color: #78827a; font-size: 13px; }
-    .nav a { color: inherit; text-decoration: none; }
-    .nav a.active { color: var(--ink); font-weight: 700; }
-    .profile { width: 36px; height: 36px; display: grid; place-items: center; border-radius: 50%; background: #e6c8a4; color: #614b35; font-weight: 700; }
-    .intro { padding: 54px 0 33px; display: flex; align-items: end; justify-content: space-between; gap: 24px; }
-    .eyebrow { color: #a17c5f; text-transform: uppercase; letter-spacing: 1.8px; font-size: 10px; font-weight: 700; }
-    h1, h2, h3, p { margin-top: 0; }
-    h1 { margin: 10px 0 9px; font: 600 clamp(30px, 4vw, 42px)/1.15 "Playfair Display", serif; letter-spacing: -.8px; }
-    .intro p { margin: 0; color: var(--muted); font-size: 14px; }
-    .primary { border: 0; border-radius: 8px; background: var(--green); color: white; padding: 12px 17px; font-weight: 600; font-size: 13px; box-shadow: 0 5px 14px #315d4c20; transition: transform .18s, background .18s; }
-    .primary:hover { background: #254b3b; transform: translateY(-1px); }
-    .primary span { margin-right: 7px; font-size: 16px; vertical-align: -1px; }
-    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 0 0 40px; }
-    .stat { min-height: 94px; padding: 18px 20px; display: flex; align-items: center; justify-content: space-between; border: 1px solid var(--line); border-radius: 10px; background: var(--card); }
-    .stat-label { display: block; margin-bottom: 6px; color: var(--muted); font-size: 11px; }
-    .stat strong { font: 600 23px "Playfair Display", serif; }
-    .stat-icon { width: 38px; height: 38px; display: grid; place-items: center; border-radius: 12px; background: #edf1e8; font-size: 17px; }
-    .stat:nth-child(2) .stat-icon { background: #f7eae2; }
-    .stat:nth-child(3) .stat-icon { background: #f5efd9; }
-    .section-heading { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
-    .section-heading h2 { margin: 0; font: 600 23px "Playfair Display", serif; }
-    .section-heading p { margin: 5px 0 0; color: var(--muted); font-size: 12px; }
-    .search { position: relative; }
-    .search input { width: 220px; padding: 10px 12px 10px 35px; border: 1px solid var(--line); border-radius: 8px; outline: 0; background: var(--card); color: var(--ink); font-size: 12px; }
-    .search input:focus { border-color: #9eafa2; }
-    .search span { position: absolute; left: 12px; top: 9px; color: #8b958d; }
-    .entries { display: grid; grid-template-columns: repeat(3, 1fr); gap: 17px; padding-bottom: 64px; }
-    .entry { overflow: hidden; border: 1px solid var(--line); border-radius: 10px; background: var(--card); transition: transform .2s, box-shadow .2s; }
-    .entry:hover { transform: translateY(-3px); box-shadow: 0 12px 24px #243b3410; }
-    .cover { position: relative; height: 158px; display: grid; place-items: center; overflow: hidden; }
-    .cover::before, .cover::after { position: absolute; content: ""; border-radius: 50%; }
-    .cover::before { width: 194px; height: 194px; top: 33px; left: -22px; background: #ffffff30; }
-    .cover::after { width: 118px; height: 118px; right: -19px; top: -32px; background: #ffffff28; }
-    .cover.caramel { background: linear-gradient(135deg, #d9a774, #f1d5a9); }
-    .cover.sage { background: linear-gradient(135deg, #8da58c, #d5d7b7); }
-    .cover.rose { background: linear-gradient(135deg, #d99b88, #efd1b8); }
-    .cover.lilac { background: linear-gradient(135deg, #a99ab2, #e2c9c0); }
-    .cup { position: relative; z-index: 1; width: 76px; height: 68px; display: grid; place-items: center; border-radius: 10px 10px 27px 27px; background: #fffaf0; box-shadow: 0 13px 18px #533b2630; font-size: 30px; }
-    .cup::after { position: absolute; content: ""; width: 18px; height: 23px; right: -13px; top: 14px; border: 6px solid #fffaf0; border-left: 0; border-radius: 0 14px 14px 0; }
-    .date { position: absolute; z-index: 2; top: 12px; left: 13px; padding: 5px 8px; border-radius: 5px; background: #fffefaed; color: #6b766d; font-size: 9px; font-weight: 700; letter-spacing: .3px; }
-    .favorite { position: absolute; z-index: 2; top: 10px; right: 12px; width: 29px; height: 29px; display: grid; place-items: center; border: 0; border-radius: 50%; background: #fffefaed; color: #a8a99e; font-size: 16px; }
-    .favorite.active { color: #d77d69; }
-    .entry-body { padding: 15px 16px 16px; }
-    .entry-title-row { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
-    .entry h3 { margin: 0; font: 600 17px "Playfair Display", serif; }
-    .rating { white-space: nowrap; color: #bd8c48; font-size: 11px; letter-spacing: 1px; }
-    .place { margin: 6px 0 12px; color: var(--muted); font-size: 11px; }
-    .note { min-height: 34px; margin: 0; color: #59685e; font-size: 11px; line-height: 1.55; }
-    .tags { display: flex; gap: 6px; margin-top: 14px; }
-    .tag { padding: 5px 8px; border-radius: 20px; background: #eff2eb; color: #5a715d; font-size: 9px; font-weight: 600; }
-    .tag.warm { background: #f8eee4; color: #9c7255; }
-    .empty { grid-column: 1 / -1; padding: 50px; border: 1px dashed #d8d9ce; border-radius: 10px; text-align: center; color: var(--muted); font-size: 13px; }
-    footer { padding: 18px 0 28px; border-top: 1px solid var(--line); color: #9aa097; text-align: center; font-size: 10px; }
-    dialog { width: min(440px, calc(100% - 30px)); padding: 0; border: 0; border-radius: 13px; background: var(--card); color: var(--ink); box-shadow: 0 24px 80px #172b2240; }
-    dialog::backdrop { background: #1d302a70; backdrop-filter: blur(3px); }
-    .modal-head { padding: 23px 25px 0; display: flex; align-items: start; justify-content: space-between; }
-    .modal-head h2 { margin: 0; font: 600 24px "Playfair Display", serif; }
-    .modal-head p { margin: 5px 0 0; color: var(--muted); font-size: 12px; }
-    .close { border: 0; background: transparent; color: #829087; font-size: 23px; line-height: 1; }
-    form { padding: 20px 25px 25px; }
-    .field { margin-bottom: 13px; }
-    .field label { display: block; margin-bottom: 6px; color: #59685e; font-size: 11px; font-weight: 700; }
-    .field input, .field textarea { width: 100%; padding: 10px 11px; border: 1px solid var(--line); border-radius: 7px; outline: 0; background: #fff; color: var(--ink); font-size: 12px; }
-    .field input:focus, .field textarea:focus { border-color: #9eafa2; }
-    .field textarea { resize: vertical; min-height: 66px; }
-    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    .form-actions { display: flex; justify-content: end; gap: 9px; margin-top: 20px; }
-    .secondary { padding: 10px 14px; border: 1px solid var(--line); border-radius: 7px; background: transparent; color: #66736a; font-size: 12px; }
-    .form-actions .primary { padding: 10px 15px; }
-    @media (max-width: 760px) {
-      .shell { padding: 0 22px; }
-      .entries { grid-template-columns: repeat(2, 1fr); }
-      .nav { gap: 18px; }
+    a { color: inherit; }
+    button { font: inherit; cursor: pointer; }
+    button:focus-visible, a:focus-visible, [tabindex="0"]:focus-visible {
+      outline: 3px solid #e58c72;
+      outline-offset: 4px;
     }
-    @media (max-width: 540px) {
-      .shell { padding: 0 17px; }
-      header { height: 70px; }
-      .nav a { display: none; }
-      .intro { padding: 39px 0 25px; align-items: start; flex-direction: column; }
-      .stats { gap: 8px; margin-bottom: 32px; }
-      .stat { min-height: 82px; padding: 12px 10px; }
-      .stat-label { font-size: 9px; }
-      .stat strong { font-size: 19px; }
-      .stat-icon { width: 30px; height: 30px; font-size: 14px; }
-      .section-heading { align-items: start; flex-direction: column; gap: 14px; }
-      .search, .search input { width: 100%; }
-      .entries { grid-template-columns: 1fr; gap: 13px; }
-      .cover { height: 170px; }
+    .wrap { width: min(1120px, calc(100% - 48px)); margin: 0 auto; }
+    .skip-link { position: fixed; z-index: 10; top: 8px; left: 8px; padding: 10px 14px; transform: translateY(-150%); border-radius: 8px; background: white; }
+    .skip-link:focus { transform: translateY(0); }
+    header { height: 78px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #e9e4d9; }
+    .wordmark { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 700; letter-spacing: -.3px; }
+    .wordmark-icon { width: 35px; height: 35px; display: grid; place-items: center; border-radius: 50% 45% 50% 40%; background: #e4a08a; color: white; font-size: 17px; transform: rotate(-8deg); }
+    nav { display: flex; align-items: center; gap: 30px; }
+    nav a { color: #68766f; text-decoration: none; font-size: 13px; font-weight: 600; transition: color .15s; }
+    nav a:hover, nav a:focus-visible { color: #ca715b; }
+    .intro { padding: 48px 0 25px; text-align: center; }
+    .eyebrow { color: #b4755f; font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { margin: 11px 0 9px; font: 600 clamp(34px, 5vw, 52px)/1.1 "Fraunces", Georgia, serif; letter-spacing: -1.5px; }
+    .intro p { margin: 0 auto; color: var(--muted); font-size: 14px; line-height: 1.7; }
+    .explore-link { display: inline-flex; align-items: center; gap: 8px; margin-top: 17px; color: var(--green); font-size: 12px; font-weight: 700; text-decoration: none; }
+    .explore-link span { transition: transform .2s; }
+    .explore-link:hover span { transform: translateY(3px); }
+    .world { position: relative; height: 390px; overflow: hidden; isolation: isolate; border: 1px solid #e8e3d4; border-radius: 18px; background: linear-gradient(180deg, #d9edf0 0%, #e9f0df 69%, #adc59a 69%, #8daa7a 100%); box-shadow: 0 13px 35px #425c4a14; }
+    .world:focus-visible { outline-offset: 5px; }
+    .sun { position: absolute; top: 36px; right: 12%; width: 64px; height: 64px; border-radius: 50%; background: #f7d586; box-shadow: 0 0 0 12px #f7d58638, 0 0 0 24px #f7d5861c; }
+    .cloud { position: absolute; width: 82px; height: 24px; border-radius: 30px; background: #fffefa; opacity: .85; }
+    .cloud::before, .cloud::after { position: absolute; content: ""; bottom: 8px; border-radius: 50%; background: inherit; }
+    .cloud::before { left: 14px; width: 31px; height: 31px; }
+    .cloud::after { right: 13px; width: 23px; height: 23px; }
+    .cloud.one { top: 77px; left: 13%; }
+    .cloud.two { top: 124px; left: 58%; transform: scale(.72); opacity: .63; }
+    .hill { position: absolute; z-index: -1; bottom: 95px; width: 60%; height: 125px; border-radius: 50% 50% 0 0 / 80% 80% 0 0; }
+    .hill.back { left: -13%; background: #b7ceac; }
+    .hill.front { right: -10%; bottom: 80px; width: 65%; height: 146px; background: #a6c09a; }
+    .ground { position: absolute; right: 0; bottom: 0; left: 0; height: 89px; background: repeating-linear-gradient(90deg, transparent 0 54px, #6f986d18 55px 58px), #87a976; }
+    .ground::before { position: absolute; top: 0; right: 0; left: 0; height: 11px; content: ""; background: #729568; }
+    .sparkle { position: absolute; z-index: 1; color: #fff5cf; font-size: 19px; }
+    .sparkle.s1 { left: 37%; top: 50px; }
+    .sparkle.s2 { right: 29%; top: 94px; font-size: 13px; }
+    .station { position: absolute; z-index: 2; bottom: 92px; width: clamp(112px, 17vw, 160px); padding: 0; border: 0; background: none; color: var(--ink); text-align: center; transform: translateX(-50%); transition: filter .2s, transform .2s; }
+    .station:hover { filter: brightness(1.04); transform: translate(-50%, -4px); }
+    .station[data-index="0"] { left: 20%; }
+    .station[data-index="1"] { left: 50%; bottom: 104px; }
+    .station[data-index="2"] { left: 80%; }
+    .sign { position: relative; width: 100%; min-height: 126px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 7px; padding: 12px; border: 3px solid #fff9e9; border-radius: 13px; background: #f4d9b8; box-shadow: 0 7px 0 #b87c5e, 0 11px 16px #425c4a20; transform: rotate(-2deg); }
+    .station[data-index="1"] .sign { background: #e7d8ed; box-shadow: 0 7px 0 #aa8bb2, 0 11px 16px #425c4a20; transform: rotate(2deg); }
+    .station[data-index="2"] .sign { background: #f5df8e; box-shadow: 0 7px 0 #c4a954, 0 11px 16px #425c4a20; transform: rotate(-1deg); }
+    .art-placeholder { position: relative; width: 68px; height: 53px; display: grid; place-items: center; overflow: hidden; border: 2px solid #fffdf4; border-radius: 6px; background: #df937f; color: white; font: 500 22px "Fraunces", Georgia, serif; }
+    .station[data-index="1"] .art-placeholder { background: #809a87; }
+    .station[data-index="2"] .art-placeholder { background: #7896a2; }
+    .art-placeholder::before, .art-placeholder::after { position: absolute; bottom: -13px; width: 51px; height: 38px; content: ""; border-radius: 50% 50% 0 0; background: #f1c47d; transform: rotate(-17deg); }
+    .art-placeholder::after { right: -16px; bottom: -17px; background: #557b65; transform: rotate(21deg); }
+    .art-placeholder span { position: relative; z-index: 1; margin-top: -14px; text-shadow: 0 2px 3px #293b3950; }
+    .station-title { font: 600 15px "Fraunces", Georgia, serif; }
+    .station-number { color: #66766d; font-size: 9px; font-weight: 700; letter-spacing: 1.2px; }
+    .post { width: 8px; height: 31px; margin: 0 auto; background: #947456; }
+    .station-hint { position: absolute; right: 12px; bottom: 10px; color: #fffdf2; font-size: 10px; font-weight: 600; text-shadow: 0 1px 3px #344c3a70; }
+    .character { position: absolute; z-index: 3; bottom: 79px; left: calc(8% - 16px); width: 38px; height: 66px; transition: left .55s cubic-bezier(.2,.8,.3,1); }
+    .character .head { position: absolute; z-index: 2; top: 0; left: 7px; width: 26px; height: 27px; border: 2px solid #754e42; border-radius: 45% 48% 48% 45%; background: #f2bd91; }
+    .character .head::before { position: absolute; top: -4px; left: -2px; width: 27px; height: 11px; content: ""; border-radius: 14px 12px 5px 5px; background: #563e39; transform: rotate(-8deg); }
+    .character .head::after { position: absolute; top: 12px; right: 5px; width: 3px; height: 3px; content: ""; border-radius: 50%; background: #503c36; box-shadow: -9px 0 #503c36; }
+    .character .body { position: absolute; top: 25px; left: 4px; width: 32px; height: 27px; border: 2px solid #49634d; border-radius: 11px 11px 7px 7px; background: #719278; }
+    .character .body::after { position: absolute; top: 6px; left: 10px; width: 7px; height: 8px; content: ""; border-radius: 2px; background: #f5d785; }
+    .character .leg { position: absolute; top: 48px; width: 8px; height: 16px; border-radius: 2px 2px 5px 5px; background: #554a49; transform-origin: top center; }
+    .character .leg.left { left: 10px; }
+    .character .leg.right { right: 9px; }
+    .character.walking .leg.left { animation: step .25s infinite alternate ease-in-out; }
+    .character.walking .leg.right { animation: step .25s infinite alternate-reverse ease-in-out; }
+    @keyframes step { to { transform: rotate(22deg); } }
+    .controls { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 14px auto 0; color: #748078; font-size: 11px; }
+    .control-button, .visit-button { border: 1px solid #e0ded3; border-radius: 99px; background: #fffdf7; color: #50665b; }
+    .control-button { width: 34px; height: 34px; font-size: 15px; }
+    .visit-button { padding: 9px 15px; font-size: 11px; font-weight: 700; }
+    .control-button:hover, .visit-button:hover { border-color: #a9b9a5; background: #f0f4e9; }
+    .about { display: grid; grid-template-columns: 180px 1fr; align-items: center; gap: 30px; max-width: 800px; margin: 86px auto 80px; scroll-margin-top: 28px; }
+    .about-doodle { position: relative; width: 150px; height: 150px; display: grid; place-items: center; border-radius: 46% 54% 49% 51%; background: #f0d6b2; color: #fff9e8; font-size: 66px; transform: rotate(-5deg); }
+    .about-doodle::after { position: absolute; right: -5px; bottom: -1px; width: 45px; height: 45px; content: "✿"; color: #dd8d77; font-size: 34px; transform: rotate(15deg); }
+    .about h2, .work-heading h2 { margin: 8px 0 10px; font: 600 32px "Fraunces", Georgia, serif; letter-spacing: -.7px; }
+    .about p { max-width: 530px; margin-bottom: 0; color: #68766f; font-size: 13px; line-height: 1.8; }
+    .work { padding: 45px 0 58px; border-top: 1px solid #e9e4d9; scroll-margin-top: 15px; }
+    .work-heading { margin-bottom: 21px; text-align: center; }
+    .work-heading h2 { font-size: 30px; }
+    .work-heading p { margin: 0; color: var(--muted); font-size: 12px; }
+    .project-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
+    .project-link { display: flex; justify-content: space-between; gap: 12px; padding: 15px 16px; border: 1px solid #e7e2d7; border-radius: 10px; background: #fffdf7; text-decoration: none; transition: transform .2s, border-color .2s; }
+    .project-link:hover { transform: translateY(-3px); border-color: #bdcbb3; }
+    .project-link strong { display: block; font: 600 15px "Fraunces", Georgia, serif; }
+    .project-link small { display: block; margin-top: 5px; color: var(--muted); font-size: 10px; }
+    .project-link > span { color: #b1755f; font-size: 18px; }
+    footer { padding: 20px 0 27px; border-top: 1px solid #e9e4d9; color: #89938b; text-align: center; font-size: 10px; }
+    dialog { width: min(440px, calc(100% - 32px)); padding: 26px; border: 1px solid #eee6d9; border-radius: 16px; background: #fffdf7; color: var(--ink); box-shadow: 0 22px 80px #263b3450; }
+    dialog::backdrop { background: #283c3780; backdrop-filter: blur(3px); }
+    .dialog-close { float: right; width: 32px; height: 32px; border: 0; border-radius: 50%; background: #f2eee5; color: #52635a; font-size: 19px; }
+    dialog .eyebrow { margin-top: 4px; }
+    dialog h2 { margin: 12px 0; font: 600 29px "Fraunces", Georgia, serif; }
+    dialog p { margin-bottom: 20px; color: #6f7b74; font-size: 13px; line-height: 1.7; }
+    @media (max-width: 650px) {
+      .wrap { width: min(100% - 30px, 520px); }
+      header { height: 68px; }
+      nav { gap: 19px; }
+      .intro { padding-top: 39px; }
+      .intro p { max-width: 330px; }
+      .world { height: 350px; }
+      .station { width: clamp(88px, 24vw, 128px); bottom: 91px; }
+      .station[data-index="0"] { left: 18%; }
+      .station[data-index="1"] { left: 50%; bottom: 101px; }
+      .station[data-index="2"] { left: 82%; }
+      .sign { min-height: 108px; gap: 5px; padding: 9px 5px; }
+      .art-placeholder { width: 55px; height: 44px; }
+      .station-title { font-size: 12px; }
+      .station-number { font-size: 8px; }
+      .character { bottom: 78px; }
+      .about { grid-template-columns: 90px 1fr; gap: 18px; margin: 64px auto; }
+      .about-doodle { width: 82px; height: 82px; font-size: 38px; }
+      .about-doodle::after { right: -9px; bottom: -7px; font-size: 25px; }
+      .about h2 { font-size: 26px; }
+      .about p { font-size: 12px; }
+      .project-list { grid-template-columns: 1fr; }
+      .work { padding-top: 38px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
     }
   </style>
 </head>
 <body>
-  <div class="shell">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="wrap">
     <header>
-      <a class="brand" href="#" aria-label="Cafe Diary home">
-        <span class="brand-mark">☕</span>
-        <span class="brand-name">cafe<span>diary</span></span>
+      <a class="wordmark" href="#" aria-label="Hilary's portfolio home">
+        <span class="wordmark-icon" aria-hidden="true">✳</span>
+        <span>Hilary Kuang</span>
       </a>
-      <nav class="nav" aria-label="Main navigation">
-        <a class="active" href="#entries">My diary</a>
-        <a href="#stats">Discover</a>
-        <span class="profile" aria-label="Your profile">H</span>
+      <nav aria-label="Main navigation">
+        <a href="#about">About Me</a>
+        <a href="#work">Work</a>
       </nav>
     </header>
 
-    <main>
-      <section class="intro">
+    <main id="main">
+      <section class="intro" aria-labelledby="page-title">
+        <div class="eyebrow">A little world of work</div>
+        <h1 id="page-title">Come on in and have a look around.</h1>
+        <p>Little projects, big ideas, and a character who knows the way.</p>
+        <a class="explore-link" href="#world">Take a little walk <span aria-hidden="true">↓</span></a>
+      </section>
+
+      <section class="world" id="world" tabindex="0" aria-label="Portfolio world. Use the left and right arrow keys to visit each project station, then press Enter to open one.">
+        <span class="sun" aria-hidden="true"></span>
+        <span class="cloud one" aria-hidden="true"></span>
+        <span class="cloud two" aria-hidden="true"></span>
+        <span class="sparkle s1" aria-hidden="true">✦</span>
+        <span class="sparkle s2" aria-hidden="true">✧</span>
+        <span class="hill back" aria-hidden="true"></span>
+        <span class="hill front" aria-hidden="true"></span>
+        <div class="ground" aria-hidden="true"></div>
+
+        <button class="station" data-index="0" aria-label="Visit project station one">
+          <span class="sign">
+            <span class="station-number">PROJECT 01</span>
+            <span class="art-placeholder" aria-hidden="true"><span>✿</span></span>
+            <span class="station-title">First project</span>
+          </span>
+          <span class="post" aria-hidden="true"></span>
+        </button>
+        <button class="station" data-index="1" aria-label="Visit project station two">
+          <span class="sign">
+            <span class="station-number">PROJECT 02</span>
+            <span class="art-placeholder" aria-hidden="true"><span>☼</span></span>
+            <span class="station-title">Second project</span>
+          </span>
+          <span class="post" aria-hidden="true"></span>
+        </button>
+        <button class="station" data-index="2" aria-label="Visit project station three">
+          <span class="sign">
+            <span class="station-number">PROJECT 03</span>
+            <span class="art-placeholder" aria-hidden="true"><span>◒</span></span>
+            <span class="station-title">Third project</span>
+          </span>
+          <span class="post" aria-hidden="true"></span>
+        </button>
+
+        <div class="character" id="character" aria-hidden="true">
+          <span class="head"></span><span class="body"></span>
+          <span class="leg left"></span><span class="leg right"></span>
+        </div>
+        <span class="station-hint" aria-hidden="true">Choose a station to explore ↗</span>
+      </section>
+
+      <div class="controls" aria-label="Portfolio world controls">
+        <button class="control-button" id="previous" aria-label="Previous project">←</button>
+        <span id="travel-status" aria-live="polite">Pick a project station to visit</span>
+        <button class="control-button" id="next" aria-label="Next project">→</button>
+        <button class="visit-button" id="visit-project">Visit station</button>
+      </div>
+
+      <section class="about" id="about" aria-labelledby="about-title">
+        <div class="about-doodle" aria-hidden="true">✿</div>
         <div>
-          <div class="eyebrow">Monday, October 21, 2024</div>
-          <h1>A little pause, just for you.</h1>
-          <p>Keep track of the places, pours, and little moments you love.</p>
+          <div class="eyebrow">A note from the traveler</div>
+          <h2 id="about-title">A little about me</h2>
+          <p>Hi, I’m Hilary! I’m a <strong>[your role]</strong> who loves making <strong>[the kind of work you love]</strong>. This is a little corner of the internet for sharing what I make, what inspires me, and the ideas I’m still growing.</p>
         </div>
-        <button class="primary" id="open-form"><span>＋</span>Log a visit</button>
       </section>
 
-      <section class="stats" id="stats" aria-label="Your cafe diary stats">
-        <article class="stat"><div><span class="stat-label">Places explored</span><strong id="place-count">0</strong></div><span class="stat-icon">⌖</span></article>
-        <article class="stat"><div><span class="stat-label">Cups enjoyed</span><strong id="cup-count">0</strong></div><span class="stat-icon">☕</span></article>
-        <article class="stat"><div><span class="stat-label">Little favorites</span><strong id="favorite-count">0</strong></div><span class="stat-icon">♡</span></article>
-      </section>
-
-      <section id="entries">
-        <div class="section-heading">
-          <div><h2>Your coffee trail</h2><p>A collection of good cups and even better moments.</p></div>
-          <label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Find a cafe or a feeling…" aria-label="Search cafe diary"></label>
+      <section class="work" id="work" aria-labelledby="work-title">
+        <div class="work-heading">
+          <div class="eyebrow">Stops along the way</div>
+          <h2 id="work-title">A few things I’ve made</h2>
+          <p>Pick a project to open its station.</p>
         </div>
-        <div class="entries" id="entry-list"></div>
+        <div class="project-list">
+          <a class="project-link" href="#world" data-project="0"><span><strong>First project</strong><small>Project type · Year</small></span><span aria-hidden="true">↗</span></a>
+          <a class="project-link" href="#world" data-project="1"><span><strong>Second project</strong><small>Project type · Year</small></span><span aria-hidden="true">↗</span></a>
+          <a class="project-link" href="#world" data-project="2"><span><strong>Third project</strong><small>Project type · Year</small></span><span aria-hidden="true">↗</span></a>
+        </div>
       </section>
     </main>
-    <footer>Made slowly, with a little extra foam. &nbsp;·&nbsp; Your diary stays on this device.</footer>
+    <footer>Thanks for wandering through my little world. <span aria-hidden="true">✿</span></footer>
   </div>
 
-  <dialog id="visit-dialog">
-    <div class="modal-head">
-      <div><h2>Save a little moment</h2><p>Every good cup deserves a place in your diary.</p></div>
-      <button class="close" id="close-form" aria-label="Close">×</button>
-    </div>
-    <form id="visit-form">
-      <div class="field"><label for="cafe">Cafe name</label><input id="cafe" name="cafe" required placeholder="e.g. The corner cafe"></div>
-      <div class="form-row">
-        <div class="field"><label for="drink">What did you have?</label><input id="drink" name="drink" required placeholder="Oat latte"></div>
-        <div class="field"><label for="visit-date">Date</label><input id="visit-date" name="date" type="date" required></div>
-      </div>
-      <div class="field"><label for="location">Neighborhood</label><input id="location" name="location" placeholder="Brooklyn, NY"></div>
-      <div class="field"><label for="note">A note to remember</label><textarea id="note" name="note" placeholder="The light was lovely, the coffee even better…"></textarea></div>
-      <div class="form-actions"><button type="button" class="secondary" id="cancel-form">Cancel</button><button class="primary" type="submit">Save to diary</button></div>
-    </form>
+  <dialog id="project-dialog" aria-labelledby="dialog-title">
+    <button class="dialog-close" id="close-dialog" aria-label="Close project details">×</button>
+    <div class="eyebrow" id="dialog-number">PROJECT 01</div>
+    <h2 id="dialog-title">First project</h2>
+    <p>This is where your project story, process, and artwork can live. Replace this placeholder with a few details about what you made and the ideas behind it.</p>
+    <button class="visit-button" id="dialog-done">Back to the world</button>
   </dialog>
 
   <script>
-    const starterEntries = [
-      { cafe: "Sunday in Brooklyn", drink: "Honey oat latte", location: "Williamsburg, Brooklyn", date: "2024-10-20", note: "Sun spilling across the table. Stayed for one more chapter.", rating: 5, tone: "caramel", emoji: "☕", favorite: true },
-      { cafe: "The Good Nook", drink: "Matcha cloud", location: "East Village, New York", date: "2024-10-17", note: "A soft, sweet matcha and the kindest barista.", rating: 5, tone: "sage", emoji: "🍵", favorite: true },
-      { cafe: "Daytrip Coffee", drink: "Maple cortado", location: "Fort Greene, Brooklyn", date: "2024-10-12", note: "Tiny cup, big comfort. The playlist was perfect.", rating: 4, tone: "rose", emoji: "🥛", favorite: false },
-      { cafe: "Morrow & Moss", drink: "Vanilla cold brew", location: "Park Slope, Brooklyn", date: "2024-10-08", note: "A little walk, a little treat, a much better day.", rating: 4, tone: "lilac", emoji: "🧋", favorite: false }
-    ];
+    const stations = [...document.querySelectorAll(".station")];
+    const character = document.querySelector("#character");
+    const dialog = document.querySelector("#project-dialog");
+    const stationNames = ["First project", "Second project", "Third project"];
+    let currentStation = 0;
+    let moveTimer;
 
-    const storageKey = "cafe-diary-visits";
-    let entries = JSON.parse(localStorage.getItem(storageKey) || "null") || starterEntries;
-    const list = document.querySelector("#entry-list");
-    const search = document.querySelector("#search");
-    const dialog = document.querySelector("#visit-dialog");
-    const form = document.querySelector("#visit-form");
-    const dateLabel = new Intl.DateTimeFormat("en", { weekday: "long", month: "long", day: "numeric", year: "numeric" });
-    const shortDate = new Intl.DateTimeFormat("en", { month: "short", day: "numeric" });
-
-    function updateStats() {
-      document.querySelector("#place-count").textContent = new Set(entries.map(entry => entry.cafe.toLowerCase())).size;
-      document.querySelector("#cup-count").textContent = entries.length;
-      document.querySelector("#favorite-count").textContent = entries.filter(entry => entry.favorite).length;
+    function moveToStation(index) {
+      currentStation = (index + stations.length) % stations.length;
+      const station = stations[currentStation];
+      character.style.left = `calc(${station.dataset.index === "0" ? 18 : station.dataset.index === "1" ? 48 : 78}% - 16px)`;
+      character.classList.add("walking");
+      document.querySelector("#travel-status").textContent = `Walking to ${stationNames[currentStation]}`;
+      window.clearTimeout(moveTimer);
+      moveTimer = window.setTimeout(() => character.classList.remove("walking"), 550);
     }
 
-    function render() {
-      const query = search.value.trim().toLowerCase();
-      const matching = entries.filter(entry => `${entry.cafe} ${entry.drink} ${entry.location} ${entry.note}`.toLowerCase().includes(query));
-      list.innerHTML = matching.map(entry => {
-        const index = entries.indexOf(entry);
-        const stars = "★".repeat(entry.rating) + "☆".repeat(5 - entry.rating);
-        return `<article class="entry">
-          <div class="cover ${entry.tone}">
-            <span class="date">${shortDate.format(new Date(`${entry.date}T12:00:00`)).toUpperCase()}</span>
-            <span class="cup" aria-hidden="true">${entry.emoji}</span>
-            <button class="favorite ${entry.favorite ? "active" : ""}" data-favorite="${index}" aria-label="${entry.favorite ? "Remove from" : "Add to"} favorites" aria-pressed="${entry.favorite}">${entry.favorite ? "♥" : "♡"}</button>
-          </div>
-          <div class="entry-body">
-            <div class="entry-title-row"><h3>${escapeHtml(entry.cafe)}</h3><span class="rating" aria-label="${entry.rating} out of 5 stars">${stars}</span></div>
-            <p class="place">${escapeHtml(entry.location || "A little neighborhood cafe")} · ${escapeHtml(entry.drink)}</p>
-            <p class="note">${escapeHtml(entry.note || "A little moment worth remembering.")}</p>
-            <div class="tags"><span class="tag">${escapeHtml(entry.drink.split(" ").slice(-1)[0])}</span><span class="tag warm">${entry.favorite ? "A favorite" : "A good day"}</span></div>
-          </div>
-        </article>`;
-      }).join("") || '<div class="empty">No coffee moments found. Try another search, or log a new visit.</div>';
-      updateStats();
+    function openProject(index) {
+      moveToStation(index);
+      document.querySelector("#dialog-number").textContent = `PROJECT 0${index + 1}`;
+      document.querySelector("#dialog-title").textContent = stationNames[index];
+      window.setTimeout(() => dialog.showModal(), 300);
     }
 
-    function escapeHtml(value) {
-      return String(value).replace(/[&<>"']/g, char => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char]);
-    }
-
-    function save() {
-      localStorage.setItem(storageKey, JSON.stringify(entries));
-      render();
-    }
-
-    document.querySelector("#open-form").addEventListener("click", () => {
-      document.querySelector("#visit-date").value = new Date().toISOString().slice(0, 10);
-      dialog.showModal();
-      document.querySelector("#cafe").focus();
+    stations.forEach(station => {
+      station.addEventListener("click", () => openProject(Number(station.dataset.index)));
     });
-    document.querySelector("#close-form").addEventListener("click", () => dialog.close());
-    document.querySelector("#cancel-form").addEventListener("click", () => dialog.close());
-    dialog.addEventListener("click", event => { if (event.target === dialog) dialog.close(); });
-    search.addEventListener("input", render);
-    list.addEventListener("click", event => {
-      const button = event.target.closest("[data-favorite]");
-      if (!button) return;
-      const index = Number(button.dataset.favorite);
-      entries[index].favorite = !entries[index].favorite;
-      save();
+    document.querySelectorAll("[data-project]").forEach(link => {
+      link.addEventListener("click", () => openProject(Number(link.dataset.project)));
     });
-    form.addEventListener("submit", event => {
-      event.preventDefault();
-      const data = new FormData(form);
-      entries.unshift({
-        cafe: data.get("cafe").trim(),
-        drink: data.get("drink").trim(),
-        location: data.get("location").trim(),
-        date: data.get("date"),
-        note: data.get("note").trim(),
-        rating: 5,
-        tone: ["caramel", "sage", "rose", "lilac"][Math.floor(Math.random() * 4)],
-        emoji: "☕",
-        favorite: false
-      });
-      save();
-      form.reset();
-      dialog.close();
+    document.querySelector("#previous").addEventListener("click", () => moveToStation(currentStation - 1));
+    document.querySelector("#next").addEventListener("click", () => moveToStation(currentStation + 1));
+    document.querySelector("#visit-project").addEventListener("click", () => openProject(currentStation));
+    document.querySelector("#close-dialog").addEventListener("click", () => dialog.close());
+    document.querySelector("#dialog-done").addEventListener("click", () => dialog.close());
+    dialog.addEventListener("click", event => {
+      if (event.target === dialog) dialog.close();
     });
-    document.querySelector(".eyebrow").textContent = dateLabel.format(new Date());
-    render();
+    document.querySelector("#world").addEventListener("keydown", event => {
+      if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
+        event.preventDefault();
+        moveToStation(currentStation + (event.key === "ArrowRight" ? 1 : -1));
+      } else if ((event.key === "Enter" || event.key === " ") && event.target === event.currentTarget) {
+        event.preventDefault();
+        openProject(currentStation);
+      }
+    });
   </script>
 </body>
 </html>
